@@ -1,0 +1,15 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% var stages = ['usulan','izin_pendirian','akreditasi_minimum','beroperasi']; %>
+  <% if (!rows.length) { %><p class="muted"><%= t('Belum ada prodi baru yang dipublikasikan.', 'No new programme published yet.') %></p><% } %>
+  <% rows.forEach(function (r) { var idx = stages.indexOf(r.stage); %>
+  <div class="panel mt-2">
+    <h2 style="font-size:1.1rem"><%= r.level %> <%= r.name %> <% if (r.unit_name) { %><span class="badge gray"><%= r.unit_name %></span><% } %> <% if (r.stage === 'ditunda') { %><span class="badge orange"><%= lbl('newstage', 'ditunda') %></span><% } %></h2>
+    <ol class="tracker" aria-label="<%= t('Tahapan', 'Stages') %>">
+      <% stages.forEach(function (s, i) { %><li class="<%= idx >= 0 && i < idx ? 'done' : '' %> <%= i === idx ? 'now' : '' %>"><%= lbl('newstage', s) %></li><% }) %>
+    </ol>
+    <p class="small"><%= r.target_date ? t('Target: ', 'Target: ') + fmtDate(r.target_date) + ' · ' : '' %><%= r.sk_number ? 'SK ' + r.sk_number : '' %></p>
+    <% if (f(r, 'notes')) { %><p class="small"><%= f(r, 'notes') %></p><% } %>
+  </div>
+  <% }) %>
+</div></section>

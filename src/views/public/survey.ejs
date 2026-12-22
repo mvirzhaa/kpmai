@@ -1,0 +1,34 @@
+<section class="section"><div class="container"><div class="two" style="grid-template-columns:1.4fr 1fr">
+  <div>
+    <%- include('../partials/page-body') %>
+    <div class="panel">
+      <h2 style="font-size:1.15rem"><%= t('Nilai Layanan KPMAI', 'Rate KPMAI Services') %></h2>
+      <p class="small muted"><%= t('Survei bersifat anonim; kami tidak meminta identitas.', 'The survey is anonymous; we do not ask for your identity.') %></p>
+      <%- include('../partials/errors') %>
+      <form class="form" method="post" action="<%= currentPath %>" data-once>
+        <%- include('../partials/csrf') %>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="row2">
+          <label class="fld"><span class="req"><%= t('Anda adalah', 'You are') %></span><select name="respondent" required><option value=""><%= t('— pilih —', '— select —') %></option><% ['dosen','tendik','mahasiswa','mitra','lainnya'].forEach(function (k) { %><option value="<%= k %>" <%= form.respondent === k ? 'selected' : '' %>><%= lbl('resp', k) %></option><% }) %></select></label>
+          <label class="fld"><span class="req"><%= t('Layanan yang dinilai', 'Service rated') %></span><select name="service" required><option value=""><%= t('— pilih —', '— select —') %></option><% ['pendampingan','validasi','ami','dokumen','umum'].forEach(function (k) { %><option value="<%= k %>" <%= form.service === k ? 'selected' : '' %>><%= lbl('svc', k) %></option><% }) %></select></label>
+        </div>
+        <% [['speed','Kecepatan layanan','Speed of service'],['clarity','Kejelasan informasi','Clarity of information'],['friendliness','Keramahan petugas','Staff friendliness'],['usefulness','Kebermanfaatan layanan','Usefulness']].forEach(function (r) { %>
+          <fieldset class="rating"><legend class="req"><%= t(r[1], r[2]) %></legend>
+            <% [1,2,3,4,5].forEach(function (n) { %><label><input type="radio" name="<%= r[0] %>" value="<%= n %>" <%= form[r[0]] === n ? 'checked' : '' %>> <%= n %></label><% }) %>
+            <span class="small muted">1 = <%= t('sangat kurang', 'very poor') %> · 5 = <%= t('sangat baik', 'excellent') %></span></fieldset>
+        <% }) %>
+        <label class="fld"><span><%= t('Saran / komentar (opsional)', 'Comments (optional)') %></span><textarea name="comment" rows="3" maxlength="500"><%= form.comment || '' %></textarea></label>
+        <button class="btn btn-orange" type="submit"><%= t('Kirim Penilaian', 'Submit Rating') %></button>
+      </form>
+    </div>
+  </div>
+  <aside><div class="panel"><h2 style="font-size:1.05rem"><%= t('Hasil Sementara', 'Interim Results') %></h2>
+    <% if (!agg.n) { %><p class="muted small"><%= t('Belum ada tanggapan.', 'No responses yet.') %></p><% } else { %>
+      <p class="num" style="font-size:2rem;color:var(--green-800)"><%= agg.overall %> <small style="font-size:.9rem">/ 5</small></p>
+      <p class="small muted"><%= agg.n %> <%= t('tanggapan', 'responses') %></p>
+      <% [['speed','Kecepatan','Speed'],['clarity','Kejelasan','Clarity'],['friendliness','Keramahan','Friendliness'],['usefulness','Kebermanfaatan','Usefulness']].forEach(function (r) { %>
+        <p class="small mb-0"><%= t(r[1], r[2]) %>: <strong><%= agg[r[0]] %></strong></p><div class="progress"><i style="width:<%= Math.round(agg[r[0]] / 5 * 100) %>%"></i></div><% }) %>
+      <% if (bySvc && bySvc.length) { %><h3 style="font-size:.95rem" class="mt-2"><%= t('Per layanan', 'By service') %></h3><% bySvc.forEach(function (s) { %><p class="small"><%= lbl('svc', s.service) %>: <strong><%= s.overall %></strong> (<%= s.n %>)</p><% }) %><% } %>
+    <% } %>
+  </div></aside>
+</div></div></section>

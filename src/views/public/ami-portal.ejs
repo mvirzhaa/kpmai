@@ -1,0 +1,12 @@
+<section class="section"><div class="container" style="max-width:960px">
+  <%- include('../partials/page-body') %>
+  <% var url = setting('ami_portal_url'); %>
+  <div class="grid grid-2 mt-2">
+    <div class="card plain"><h3><%= t('Untuk Auditor', 'For Auditors') %></h3>
+      <ol class="steps"><li><%= t('Masuk ke portal AMI dengan akun SISTER/SIM Mutu.', 'Sign in to the AMI portal with your SISTER/SIM Mutu account.') %></li><li><%= t('Buka surat tugas dan unduh instrumen & daftar tilik periode berjalan.', 'Open your assignment letter and download the current instruments & checklists.') %></li><li><%= t('Isi hasil desk evaluation dan audit lapangan, lalu unggah bukti.', 'Fill in desk-evaluation and field-audit results, then upload evidence.') %></li><li><%= t('Ajukan laporan temuan; verifikasi RTL auditee setelah diajukan.', 'Submit the findings report; verify the auditee’s action plan once submitted.') %></li></ol></div>
+    <div class="card plain"><h3><%= t('Untuk Auditee', 'For Auditees') %></h3>
+      <ol class="steps"><li><%= t('Masuk ke portal AMI dan lengkapi dokumen pendukung standar.', 'Sign in to the AMI portal and complete the supporting documents for each standard.') %></li><li><%= t('Pantau jadwal audit dan siapkan ruang serta narasumber.', 'Monitor the audit schedule and prepare rooms and interviewees.') %></li><li><%= t('Tanggapi temuan dengan akar masalah dan Rencana Tindak Lanjut (RTL) beserta tenggat.', 'Respond to findings with root cause and an action plan (RTL) with deadlines.') %></li><li><%= t('Unggah bukti pelaksanaan RTL untuk diverifikasi auditor.', 'Upload evidence of RTL implementation for auditor verification.') %></li></ol></div>
+  </div>
+  <p class="mt-2"><% if (url) { %><a class="btn btn-orange" href="<%= url %>" target="_blank" rel="noopener"><%= t('Buka Portal AMI', 'Open AMI Portal') %> ↗</a><% } else { %><span class="muted"><%= t('Tautan portal AMI belum diatur.', 'The AMI portal link has not been set yet.') %></span><% } %>
+    <a class="btn btn-line" href="/layanan-dan-pengaduan/faq-dan-panduan?untuk=auditor"><%= t('FAQ Auditor', 'Auditor FAQ') %></a> <a class="btn btn-line" href="/layanan-dan-pengaduan/faq-dan-panduan?untuk=auditee"><%= t('FAQ Auditee', 'Auditee FAQ') %></a></p>
+</div></section>

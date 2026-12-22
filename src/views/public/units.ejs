@@ -1,0 +1,17 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <div class="grid grid-2">
+    <% units.forEach(function (u) { var ps = byUnit[u.id] || []; %>
+    <div class="card plain unit"><h3><%= f(u, 'name') %> <span class="badge gray"><%= lbl('ukind', u.kind) %></span></h3>
+      <% if (u.head_name) { %><p class="meta"><%= t('Pimpinan', 'Head') %>: <%= u.head_name %></p><% } %>
+      <% if (f(u, 'description')) { %><p class="small"><%= f(u, 'description') %></p><% } %>
+      <p class="small"><% if (u.email) { %><a href="mailto:<%= u.email %>"><%= u.email %></a><% } %><%= u.email && u.phone ? ' · ' : '' %><%= u.phone || '' %></p>
+      <% if (showProdi) { %>
+        <% if (!ps.length) { %><p class="small muted"><%= t('Belum ada prodi terdaftar.', 'No programmes listed.') %></p><% } %>
+        <ul class="plainlist compact"><% ps.forEach(function (r) { %><li><%= r.level %> <%= r.name %> <%- include('../partials/rank', { rank: r.rank }) %></li><% }) %></ul>
+      <% } %>
+    </div>
+    <% }) %>
+    <% if (!units.length) { %><p class="muted"><%= t('Belum ada data unit.', 'No unit data yet.') %></p><% } %>
+  </div>
+</div></section>

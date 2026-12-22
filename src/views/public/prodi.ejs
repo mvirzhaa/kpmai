@@ -1,0 +1,16 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <div class="chips">
+    <a class="chip <%= !jenjang ? 'on' : '' %>" href="?"><%= t('Semua', 'All') %></a>
+    <% [['sarjana','Sarjana','Undergraduate'],['vokasi','Vokasi','Vocational'],['profesi','Profesi','Professional'],['pascasarjana','Pascasarjana','Postgraduate']].forEach(function (g) { %><a class="chip <%= jenjang === g[0] ? 'on' : '' %>" href="?jenjang=<%= g[0] %>"><%= t(g[1], g[2]) %></a><% }) %>
+  </div>
+  <form class="filters" method="get"><% if (jenjang) { %><input type="hidden" name="jenjang" value="<%= jenjang %>"><% } %><label class="fld"><span><%= t('Cari prodi / fakultas', 'Search programme / faculty') %></span><input type="search" name="q" value="<%= flt.q %>" maxlength="60"></label><button class="btn btn-green" type="submit"><%= t('Cari', 'Search') %></button></form>
+  <p class="small muted"><%= total %> <%= t('program studi', 'programmes') %></p>
+  <% [['sarjana','Sarjana (S1)','Undergraduate (S1)'],['vokasi','Vokasi (D3/D4)','Vocational (D3/D4)'],['profesi','Profesi','Professional'],['pascasarjana','Pascasarjana (S2/S3)','Postgraduate (S2/S3)']].forEach(function (g) { var rs = grouped[g[0]] || []; if (!rs.length) return; %>
+    <h2 class="sec-title mt-2 mb-1"><%= t(g[1], g[2]) %> <span class="badge gray"><%= rs.length %></span></h2>
+    <div class="table-wrap"><table class="tbl"><thead><tr><th><%= t('Program studi', 'Programme') %></th><th><%= t('Fakultas', 'Faculty') %></th><th><%= t('Lembaga', 'Body') %></th><th><%= t('Peringkat', 'Rating') %></th></tr></thead><tbody>
+      <% rs.forEach(function (r) { %><tr><td><strong><%= r.level %> <%= r.name %></strong></td><td><%= r.unit_code %></td><td><%= r.body || r.accreditor || 'BAN-PT' %></td><td><%- include('../partials/rank', { rank: r.rank }) %></td></tr><% }) %>
+    </tbody></table></div>
+  <% }) %>
+  <% if (!total) { %><p class="muted"><%= t('Tidak ada program studi yang cocok.', 'No matching programmes.') %></p><% } %>
+</div></section>

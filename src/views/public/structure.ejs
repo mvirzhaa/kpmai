@@ -1,0 +1,16 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <h2 class="sec-title mb-2"><%= t('Pimpinan', 'Leadership') %></h2>
+  <div class="grid grid-3">
+    <% pimpinan.forEach(function (s) { %><div class="card plain person"><% if (s.photo) { %><img class="thumb" src="<%= s.photo %>" alt="" loading="lazy"><% } %><h3><%= s.name %></h3><p class="meta"><%= f(s, 'position') %></p><% if (f(s, 'bio')) { %><p class="small"><%= f(s, 'bio') %></p><% } %><% if (s.email) { %><p class="small"><a href="mailto:<%= s.email %>"><%= s.email %></a></p><% } %></div><% }) %>
+    <% if (!pimpinan.length) { %><p class="muted"><%= t('Data pimpinan belum diisi.', 'Leadership data not filled in yet.') %></p><% } %>
+  </div>
+  <% if (sekretariat.length) { %><h2 class="sec-title mt-3 mb-2"><%= t('Sekretariat', 'Secretariat') %></h2>
+  <div class="grid grid-3"><% sekretariat.forEach(function (s) { %><div class="card plain"><h3><%= s.name %></h3><p class="meta"><%= f(s, 'position') %></p><% if (s.email) { %><p class="small"><a href="mailto:<%= s.email %>"><%= s.email %></a></p><% } %></div><% }) %></div><% } %>
+  <h2 class="sec-title mt-3 mb-2"><%= t('Tata Kelola Mutu', 'Quality Governance') %></h2>
+  <div class="grid grid-3">
+    <a class="card" href="/audit-mutu-internal/tim-auditor-internal"><span class="num"><%= auditorsActive %></span><h3><%= t('Auditor Internal Aktif', 'Active Internal Auditors') %></h3><span class="foot"><%= t('Lihat tim auditor', 'See the auditor team') %> →</span></a>
+    <a class="card" href="/area-kerja-dan-unit-mutu/gjm-upm-dan-direktori-pic"><span class="num"><%= gjm.gjm %></span><h3><%= t('Gugus Jaminan Mutu (GJM)', 'Quality Assurance Groups (GJM)') %></h3><span class="foot"><%= t('Direktori GJM/UPM', 'GJM/UPM directory') %> →</span></a>
+    <a class="card" href="/area-kerja-dan-unit-mutu/gjm-upm-dan-direktori-pic"><span class="num"><%= gjm.upm %></span><h3><%= t('Unit Penjaminan Mutu (UPM)', 'Quality Assurance Units (UPM)') %></h3><span class="foot"><%= t('Direktori GJM/UPM', 'GJM/UPM directory') %> →</span></a>
+  </div>
+</div></section>

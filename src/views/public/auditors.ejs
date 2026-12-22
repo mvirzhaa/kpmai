@@ -1,0 +1,10 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <h2 class="sec-title mt-2 mb-2"><%= t('Daftar Auditor Internal', 'Internal Auditor List') %></h2>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th><%= t('Nama', 'Name') %></th><th><%= t('Unit asal', 'Home unit') %></th><th><%= t('Keahlian', 'Expertise') %></th><th><%= t('Sertifikasi', 'Certification') %></th><th><%= t('Penugasan', 'Assignments') %></th><th>Status</th></tr></thead><tbody>
+    <% auditors.forEach(function (a) { var exp = a.cert_valid_until && new Date(a.cert_valid_until) < new Date(); %><tr><td><strong><%= a.name %></strong><% if (a.nidn) { %><br><span class="small muted">NIDN <%= a.nidn %></span><% } %></td><td><%= a.unit_name || '—' %></td><td class="small"><%= a.expertise || '—' %></td>
+      <td class="small"><%= a.cert_body || '—' %><%= a.cert_number ? ' · ' + a.cert_number : '' %><% if (a.cert_valid_until) { %><br><span class="<%= exp ? 'danger-text' : 'muted' %>"><%= t('s.d.', 'until') %> <%= fmtDate(a.cert_valid_until) %><%= exp ? ' ⚠' : '' %></span><% } %></td>
+      <td><%= a.assignments %></td><td><span class="badge <%= a.status === 'aktif' ? '' : 'gray' %>"><%= lbl('astatus', a.status) %></span></td></tr><% }) %>
+    <% if (!auditors.length) { %><tr><td colspan="6" class="muted"><%= t('Belum ada data auditor.', 'No auditor data yet.') %></td></tr><% } %>
+  </tbody></table></div>
+</div></section>

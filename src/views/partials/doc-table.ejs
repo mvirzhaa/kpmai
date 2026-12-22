@@ -1,0 +1,16 @@
+<% if (!docs.length) { %><p class="muted"><%= t('Belum ada dokumen pada kategori ini.', 'No documents in this category yet.') %></p><% } else { %>
+<div class="table-wrap"><table class="tbl doc-tbl">
+  <thead><tr><th><%= t('Dokumen', 'Document') %></th><th><%= t('Nomor SK', 'SK Number') %></th><th><%= t('Tahun', 'Year') %></th><th><%= t('Status', 'Status') %></th><th></th></tr></thead>
+  <tbody>
+  <% docs.forEach(function (d) { %>
+    <tr class="<%= d.status !== 'berlaku' ? 'is-arsip' : '' %>">
+      <td><strong><%= f(d, 'title') %></strong><% if (typeof showKind !== 'undefined' && showKind) { %> <span class="badge gray"><%= lbl('dockind', d.kind) %></span><% } %><% if (d.unit_name && (typeof showUnit === 'undefined' || showUnit)) { %> <span class="badge"><%= d.unit_name %></span><% } %>
+        <% if (f(d, 'description')) { %><br><span class="small muted"><%= f(d, 'description') %></span><% } %></td>
+      <td class="nowrap small"><%= d.doc_number || '—' %></td>
+      <td class="nowrap"><%= d.doc_year || '—' %></td>
+      <td><span class="badge <%= d.status === 'berlaku' ? '' : 'gray' %>"><%= lbl('docstatus', d.status) %></span></td>
+      <td class="actions"><% if (d.has_link) { %><a class="btn btn-line btn-xs" href="/dokumen/<%= d.id %>/unduh" rel="nofollow"><%= t('Unduh', 'Download') %></a><% } else { %><span class="muted small">—</span><% } %></td>
+    </tr>
+  <% }) %>
+  </tbody></table></div>
+<% } %>

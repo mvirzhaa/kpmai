@@ -1,0 +1,28 @@
+<% if (print) { %>
+<div class="print-wrap">
+  <div class="print-actions"><button class="btn btn-green" data-print type="button">Cetak / Simpan PDF</button> <a class="btn btn-line" href="/admin/laporan-mutu">Kembali</a></div>
+  <h1>Laporan Mutu — KPMAI UIKA</h1>
+  <p class="small">Dicetak <%= fmtDateTime(new Date()) %>. Angka bersifat indikatif dan dihitung dari data CMS; verifikasi dengan SK/sertifikat asli sebelum dipakai untuk pelaporan resmi.</p>
+<% } else { %>
+<h1><%= title %></h1>
+<p class="sub">Ringkasan KPI mutu, status akreditasi prodi, dan rekap AMI per periode.</p>
+<div class="actions-row" style="margin-bottom:14px"><a class="btn btn-orange" href="/admin/laporan-mutu/cetak" target="_blank" rel="noopener">Versi cetak / PDF</a> <a class="btn btn-line btn-sm" href="/admin/laporan-mutu/akreditasi.csv">⬇ CSV status akreditasi</a></div>
+<% } %>
+<h2 class="sec-title mb-2">KPI Mutu</h2>
+<table class="tbl"><thead><tr><th>Indikator</th><th>Nilai</th><th>Keterangan</th></tr></thead><tbody>
+  <tr><td>Prodi berperingkat Unggul / Baik Sekali</td><td><strong><%= kpi.prodiTopPct === null ? '—' : kpi.prodiTopPct + '%' %></strong></td><td><%= kpi.prodiTop %> dari <%= kpi.prodiTotal %> prodi aktif (akreditasi masih berlaku)</td></tr>
+  <tr><td>Prodi dengan akreditasi berlaku</td><td><strong><%= kpi.prodiTotal ? Math.round(kpi.prodiAccredited / kpi.prodiTotal * 1000) / 10 + '%' : '—' %></strong></td><td><%= kpi.prodiAccredited %> dari <%= kpi.prodiTotal %> prodi aktif</td></tr>
+  <tr><td>Cakupan AMI (audit selesai)</td><td><strong><%= kpi.ami.pct === null ? '—' : kpi.ami.pct + '%' %></strong></td><td><%= kpi.ami.period ? kpi.ami.period.name + ': ' + kpi.ami.done + ' selesai, ' + kpi.ami.scheduled + ' terjadwal dari ' + kpi.ami.targets + ' sasaran' : 'Belum ada periode AMI' %></td></tr>
+  <tr><td>Temuan AMI tertutup/terverifikasi</td><td><strong><%= kpi.findingsPct === null ? '—' : kpi.findingsPct + '%' %></strong></td><td><%= kpi.findingsClosed %> dari <%= kpi.findingsTotal %> temuan</td></tr>
+  <tr><td>Dokumen berlaku</td><td><strong><%= kpi.docsActive %></strong></td><td>Dokumen terpublikasi berstatus "berlaku"</td></tr>
+</tbody></table>
+<h2 class="sec-title mt-3 mb-2">Rekap AMI per Periode</h2>
+<table class="tbl"><thead><tr><th>Periode</th><th>Status</th><th>Audit</th><th>Selesai</th><th>Temuan</th><th>Tertutup</th></tr></thead><tbody>
+  <% periods.forEach(function (p) { %><tr><td><%= p.name %></td><td><%= lbl('period', p.status) %></td><td><%= p.audits %></td><td><%= p.done %></td><td><%= p.findings %></td><td><%= p.closed %></td></tr><% }) %>
+  <% if (!periods.length) { %><tr><td colspan="6" class="muted">Belum ada periode.</td></tr><% } %>
+</tbody></table>
+<h2 class="sec-title mt-3 mb-2">Status Akreditasi Program Studi</h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Fakultas</th><th>Program studi</th><th>Lembaga</th><th>Peringkat</th><th>Berlaku s.d.</th><th>Terverifikasi</th></tr></thead><tbody>
+  <% rows.forEach(function (r) { %><tr><td><%= r.unit_code %></td><td><%= r.level %> <%= r.name %></td><td><%= r.body || r.accreditor || '—' %></td><td><%= r.rank ? lbl('rank', r.rank) : 'belum tercatat' %></td><td><%= r.valid_until ? fmtDate(r.valid_until) : '—' %></td><td><%= r.rank ? (r.verified ? 'ya' : 'belum') : '—' %></td></tr><% }) %>
+</tbody></table></div>
+<% if (print) { %></div><% } %>

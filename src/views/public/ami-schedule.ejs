@@ -1,0 +1,21 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (!periods.length) { %><p class="muted"><%= t('Belum ada periode AMI.', 'No AMI period yet.') %></p><% } else { %>
+  <div class="chips">
+    <% periods.forEach(function (p) { %><a class="chip <%= sel && sel.id === p.id ? 'on' : '' %>" href="?periode=<%= p.id %>"><%= p.name %> <small>(<%= lbl('period', p.status) %>)</small></a><% }) %>
+  </div>
+  <% if (sel) { %>
+  <div class="panel">
+    <h2 style="font-size:1.15rem"><%= sel.name %> <span class="badge"><%= lbl('period', sel.status) %></span></h2>
+    <p class="small muted"><%= sel.start_date ? fmtDate(sel.start_date) : '' %><%= sel.end_date ? ' – ' + fmtDate(sel.end_date) : '' %><%= sel.standards ? ' · ' + t('Standar', 'Standards') + ': ' + sel.standards : '' %></p>
+    <% if (f(sel, 'scope')) { %><p><strong><%= t('Ruang lingkup', 'Scope') %>:</strong> <%= f(sel, 'scope') %></p><% } %>
+  </div>
+  <div class="table-wrap mt-2"><table class="tbl"><thead><tr><th><%= t('Auditee', 'Auditee') %></th><th><%= t('Jadwal', 'Schedule') %></th><th><%= t('Moda & lokasi', 'Mode & location') %></th><th><%= t('Ketua auditor', 'Lead auditor') %></th><th>Status</th></tr></thead><tbody>
+    <% audits.forEach(function (a) { %><tr><td><strong><%= a.auditee %></strong><% if (f(a, 'scope')) { %><br><span class="small muted"><%= f(a, 'scope') %></span><% } %></td>
+      <td class="nowrap"><%= fmtDateTime(a.start_at) %><%= a.end_at ? ' – ' + fmtTime(a.end_at) : '' %></td><td><%= lbl('mode', a.mode) %><%= a.location ? ' · ' + a.location : '' %></td><td><%= a.lead_name || '—' %></td>
+      <td><span class="badge <%= a.status === 'selesai' ? '' : (a.status === 'ditunda' ? 'orange' : 'blue') %>"><%= lbl('audit', a.status) %></span></td></tr><% }) %>
+    <% if (!audits.length) { %><tr><td colspan="5" class="muted"><%= t('Belum ada audit terjadwal pada periode ini.', 'No audits scheduled in this period yet.') %></td></tr><% } %>
+  </tbody></table></div>
+  <p class="small mt-1"><a href="/kegiatan-desiminasi-dan-benchmarking/kalender-kegiatan"><%= t('Lihat pada kalender kegiatan →', 'See on the activity calendar →') %></a></p>
+  <% } %><% } %>
+</div></section>

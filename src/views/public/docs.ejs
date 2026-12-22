@@ -1,0 +1,22 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (typeof cycle !== 'undefined' && cycle) { %><%- include('../partials/cycle', { stage: typeof stage === 'undefined' ? '' : stage }) %><% } %>
+  <% if (typeof amiCycle !== 'undefined' && amiCycle) { %>
+    <ol class="cycle" aria-label="Siklus AMI">
+      <% [['Perencanaan','Planning','Jadwal & penugasan auditor','Schedule & auditor assignment'],['Desk evaluation','Desk evaluation','Telaah dokumen auditee','Auditee document review'],['Audit lapangan','Field audit','Wawancara & observasi','Interviews & observation'],['Pelaporan','Reporting','Temuan & rekomendasi','Findings & recommendations'],['RTL & verifikasi','Action & verification','Tindak lanjut & penutupan','Follow-up & closure']].forEach(function (s, i) { %>
+        <li><span class="static"><span class="n"><%= i + 1 %></span><b><%= t(s[0], s[1]) %></b><small><%= t(s[2], s[3]) %></small></span></li>
+      <% }) %>
+    </ol>
+  <% } %>
+  <% if (typeof heading !== 'undefined' && heading) { %><h2 class="sec-title mt-3 mb-2"><%= t(heading[0], heading[1]) %></h2><% } %>
+  <% if (!docs.length) { %><p class="muted"><%= t('Belum ada dokumen pada kategori ini.', 'No documents in this category yet.') %></p>
+  <% } else if (group) {
+       var order = []; var map = {};
+       docs.forEach(function (d) {
+         var k = group === 'year' ? (d.doc_year || t('Tanpa tahun', 'No year')) : group === 'kind' ? lbl('dockind', d.kind) : group === 'stage' ? lbl('stage', d.spmi_stage || 'umum') : (d.unit_name || t('Umum / lintas unit', 'General / cross-unit'));
+         if (!map[k]) { map[k] = []; order.push(k); } map[k].push(d);
+       }); %>
+    <% order.forEach(function (k) { %><h3 class="grp mt-2"><%= k %></h3><%- include('../partials/doc-table', { docs: map[k], showKind: group === 'stage', showUnit: group !== 'unit' }) %><% }) %>
+  <% } else { %><%- include('../partials/doc-table', { docs: docs }) %><% } %>
+  <p class="mt-2 small"><a href="/dokumen-peraturan-dan-sop/pencarian-dokumen"><%= t('Cari di seluruh repositori dokumen →', 'Search the whole document repository →') %></a></p>
+</div></section>

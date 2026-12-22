@@ -1,0 +1,10 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% names.forEach(function (n) { %>
+    <h2 class="sec-title mt-2 mb-1"><%= n %> <span class="badge gray"><%= groups[n].length %> <%= t('prodi', 'programmes') %></span></h2>
+    <div class="table-wrap"><table class="tbl"><tbody>
+      <% groups[n].forEach(function (r) { %><tr><td><strong><%= r.level %> <%= r.name %></strong></td><td class="small"><%= r.unit_code %></td><td><%- include('../partials/rank', { rank: r.rank }) %></td></tr><% }) %>
+    </tbody></table></div>
+  <% }) %>
+  <% if (!names.length) { %><p class="muted"><%= t('Belum ada data prodi.', 'No programme data yet.') %></p><% } %>
+</div></section>

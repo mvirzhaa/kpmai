@@ -1,0 +1,7 @@
+<% var steps = [['penetapan', 'P', 'Penetapan', 'Establishment', 'Menetapkan standar mutu', 'Setting quality standards'], ['pelaksanaan', 'P', 'Pelaksanaan', 'Implementation', 'Melaksanakan standar', 'Implementing standards'], ['evaluasi', 'E', 'Evaluasi', 'Evaluation', 'Mengevaluasi (AMI)', 'Evaluating (internal audit)'], ['pengendalian', 'P', 'Pengendalian', 'Control', 'Tindakan korektif & RTM', 'Corrective action & review'], ['peningkatan', 'P', 'Peningkatan', 'Improvement', 'Meningkatkan standar', 'Improving standards']];
+   var cur = typeof stage === 'undefined' ? '' : stage; %>
+<ol class="cycle" aria-label="PPEPP">
+  <% steps.forEach(function (s, i) { %>
+    <li class="<%= cur === s[0] ? 'on' : '' %>"><a href="/spmi/<%= s[0] %>"><span class="n"><%= s[1] %></span><b><%= t(s[2], s[3]) %></b><small><%= t(s[4], s[5]) %></small></a></li>
+  <% }) %>
+</ol>

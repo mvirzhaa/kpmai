@@ -1,0 +1,9 @@
+<section class="section"><div class="container" style="max-width:900px">
+  <%- include('../partials/page-body') %>
+  <div class="chips"><a class="chip <%= !flt.untuk ? 'on' : '' %>" href="?"><%= t('Semua', 'All') %></a><% ['umum','auditee','auditor','akreditasi'].forEach(function (k) { %><a class="chip <%= flt.untuk === k ? 'on' : '' %>" href="?untuk=<%= k %>"><%= lbl('faq', k) %></a><% }) %></div>
+  <% var cats = []; var map = {}; rows.forEach(function (r) { var c = r.category || lbl('faq', r.audience); if (!map[c]) { map[c] = []; cats.push(c); } map[c].push(r); }); %>
+  <% cats.forEach(function (c) { %><h2 class="sec-title mt-2 mb-1"><%= c %></h2>
+    <% map[c].forEach(function (r) { %><details class="acc"><summary><%= f(r, 'q') %></summary><div class="acc-body pre"><%= f(r, 'a') %></div></details><% }) %><% }) %>
+  <% if (!rows.length) { %><p class="muted"><%= t('FAQ belum diisi.', 'No FAQ yet.') %></p><% } %>
+  <div class="cta mt-3"><div><h3><%= t('Belum menemukan jawabannya?', 'Can’t find your answer?') %></h3></div><div class="actions"><a class="btn btn-orange" href="/layanan-dan-pengaduan/permohonan-pendampingan"><%= t('Ajukan Permohonan', 'Submit a Request') %></a> <a class="btn btn-line" href="/kontak-dan-utilitas/kontak-resmi"><%= t('Hubungi Kami', 'Contact Us') %></a></div></div>
+</div></section>

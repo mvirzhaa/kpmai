@@ -1,0 +1,15 @@
+<section class="section"><div class="container">
+  <form class="filters" method="get" role="search">
+    <label class="fld" style="flex:2;min-width:220px"><span><%= t('Kata kunci', 'Keyword') %></span><input type="search" name="q" maxlength="80" value="<%= flt.q %>" placeholder="<%= t('judul / uraian dokumen', 'title / description') %>"></label>
+    <label class="fld"><span><%= t('Nomor SK', 'SK Number') %></span><input type="text" name="nomor" maxlength="60" value="<%= flt.nomor %>"></label>
+    <label class="fld"><span><%= t('Tahun', 'Year') %></span><select name="tahun"><option value=""><%= t('Semua', 'All') %></option><% years.forEach(function (y) { %><option <%= String(flt.tahun) === String(y.doc_year) ? 'selected' : '' %>><%= y.doc_year %></option><% }) %></select></label>
+    <label class="fld"><span>Status</span><select name="status"><option value=""><%= t('Semua', 'All') %></option><% ['berlaku','arsip','dicabut'].forEach(function (s) { %><option value="<%= s %>" <%= flt.status === s ? 'selected' : '' %>><%= lbl('docstatus', s) %></option><% }) %></select></label>
+    <label class="fld"><span><%= t('Jenis', 'Type') %></span><select name="jenis"><option value=""><%= t('Semua', 'All') %></option><% ['regulasi_internal','regulasi_eksternal','sop','template','panduan','pedoman_ami','instrumen_ami','daftar_tilik','dokumen_spmi','laporan_kinerja','materi','publikasi','renstra'].forEach(function (k) { %><option value="<%= k %>" <%= flt.jenis === k ? 'selected' : '' %>><%= lbl('dockind', k) %></option><% }) %></select></label>
+    <label class="fld"><span><%= t('Unit', 'Unit') %></span><select name="unit"><option value=""><%= t('Semua', 'All') %></option><% units.forEach(function (u) { %><option value="<%= u.id %>" <%= String(flt.unit) === String(u.id) ? 'selected' : '' %>><%= u.name %></option><% }) %></select></label>
+    <button class="btn btn-green" type="submit"><%= t('Cari', 'Search') %></button>
+    <a class="btn btn-line" href="?"><%= t('Atur ulang', 'Reset') %></a>
+  </form>
+  <p class="small muted"><%= total %> <%= t('dokumen ditemukan', 'documents found') %></p>
+  <%- include('../partials/doc-table', { docs: docs, showKind: true }) %>
+  <%- include('../partials/pager') %>
+</div></section>

@@ -1,0 +1,6 @@
+<section class="section"><div class="container" style="max-width:900px">
+  <%- include('../partials/page-body') %>
+  <p class="mt-2"><a class="btn btn-orange" href="/layanan-dan-pengaduan/permohonan-pendampingan"><%= t('Ajukan Permohonan Pendampingan', 'Request Support') %></a></p>
+  <% if (events.length) { %><h2 class="sec-title mt-3 mb-1"><%= t('Jadwal Simulasi & Visitasi', 'Simulation & Visit Schedule') %></h2>
+  <% events.forEach(function (e) { %><p class="small"><span class="badge"><%= lbl('evt', e.type) %></span> <a href="/kegiatan-desiminasi-dan-benchmarking/kegiatan/<%= e.slug %>"><%= f(e, 'title') %></a> · <%= fmtDateTime(e.start_at) %></p><% }) %><% } %>
+</div></section>

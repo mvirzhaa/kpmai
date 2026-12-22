@@ -1,0 +1,19 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <div class="alert info mt-1"><%= t('Halaman ini hanya menampilkan ringkasan agregat. Rincian temuan dan RTL per auditee bersifat internal dan dikelola melalui portal AMI.', 'This page shows aggregate summaries only. Detailed findings and action plans per auditee are internal and handled via the AMI portal.') %></div>
+  <% if (!periods.length) { %><p class="muted"><%= t('Belum ada data.', 'No data yet.') %></p><% } %>
+  <% periods.forEach(function (p) { var closed = p.terverifikasi + p.ditutup; var pct = p.total ? Math.round(closed / p.total * 100) : 0; %>
+  <div class="panel mt-2">
+    <h2 style="font-size:1.1rem"><%= p.name %> <span class="badge"><%= lbl('period', p.status) %></span></h2>
+    <% if (!p.total) { %><p class="muted"><%= t('Belum ada temuan tercatat.', 'No findings recorded yet.') %></p><% } else { %>
+    <p class="small"><%= p.total %> <%= t('temuan', 'findings') %> · <strong><%= pct %>%</strong> <%= t('terverifikasi/ditutup', 'verified/closed') %></p>
+    <div class="progress" role="img" aria-label="<%= pct %>%"><i style="width:<%= pct %>%"></i></div>
+    <div class="table-wrap mt-1"><table class="tbl"><thead><tr><th><%= t('Kategori', 'Category') %></th><th><%= t('Jumlah', 'Count') %></th><th>Status</th><th><%= t('Jumlah', 'Count') %></th></tr></thead><tbody>
+      <tr><td><%= lbl('fcat', 'mayor') %></td><td><%= p.mayor %></td><td><%= lbl('fstatus', 'terbuka') %></td><td><%= p.terbuka %></td></tr>
+      <tr><td><%= lbl('fcat', 'minor') %></td><td><%= p.minor %></td><td><%= lbl('fstatus', 'rtl_diajukan') %></td><td><%= p.rtl %></td></tr>
+      <tr><td><%= lbl('fcat', 'observasi') %></td><td><%= p.observasi %></td><td><%= lbl('fstatus', 'terverifikasi') %></td><td><%= p.terverifikasi %></td></tr>
+      <tr><td><%= lbl('fcat', 'ofi') %></td><td><%= p.ofi %></td><td><%= lbl('fstatus', 'ditutup') %></td><td><%= p.ditutup %></td></tr>
+    </tbody></table></div><% } %>
+  </div>
+  <% }) %>
+</div></section>

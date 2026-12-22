@@ -1,0 +1,15 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (inst.length) { %><h2 class="sec-title mb-2"><%= t('Akreditasi Institusi', 'Institutional Accreditation') %></h2>
+  <div class="grid grid-2"><% inst.forEach(function (a) { %><div class="card plain"><h3><%= a.body %> <%- include('../partials/rank', { rank: a.rank }) %></h3><p class="meta"><%= a.sk_number ? 'SK ' + a.sk_number : '' %><%= a.sk_date ? ' · ' + fmtDate(a.sk_date) : '' %></p><p class="small"><%= a.valid_until ? t('Berlaku s.d. ', 'Valid until ') + fmtDate(a.valid_until) : t('Masa berlaku belum dicatat', 'Validity not recorded') %></p></div><% }) %></div><% } %>
+  <h2 class="sec-title mt-3 mb-2"><%= t('Akreditasi Program Studi', 'Programme Accreditation') %></h2>
+  <div class="stats-lite">
+    <% ['unggul','baik_sekali','baik','sementara','belum'].forEach(function (k) { %><span class="rank r-<%= k === 'belum' ? 'none' : k %>"><%= k === 'belum' ? t('Belum tercatat', 'Not recorded') : lbl('rank', k) %>: <b><%= summary[k] || 0 %></b></span><% }) %>
+  </div>
+  <form class="filters mt-1" method="get"><label class="fld"><span><%= t('Cari prodi / fakultas', 'Search programme / faculty') %></span><input type="search" name="q" value="<%= flt.q %>" maxlength="60"></label><button class="btn btn-green" type="submit"><%= t('Cari', 'Search') %></button></form>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th><%= t('Program studi', 'Programme') %></th><th><%= t('Fakultas', 'Faculty') %></th><th><%= t('Lembaga', 'Body') %></th><th><%= t('Peringkat', 'Rating') %></th><th><%= t('Berlaku s.d.', 'Valid until') %></th></tr></thead><tbody>
+    <% rows.forEach(function (r) { %><tr><td><strong><%= r.level %> <%= r.name %></strong></td><td><%= r.unit_code %></td><td><%= r.body || r.accreditor || 'BAN-PT' %></td><td><%- include('../partials/rank', { rank: r.rank }) %></td><td class="nowrap"><%= r.valid_until ? fmtDate(r.valid_until) : '—' %></td></tr><% }) %>
+    <% if (!rows.length) { %><tr><td colspan="5" class="muted"><%= t('Tidak ada data.', 'No data.') %></td></tr><% } %>
+  </tbody></table></div>
+  <p class="small muted mt-1"><%= t('Ditampilkan peringkat terbaik yang masih berlaku untuk tiap prodi. Sertifikat dan SK terverifikasi ada di', 'The best currently valid rating per programme is shown. Verified certificates and SKs are in the') %> <a href="/akreditasi-dan-prodi-baru/arsip-sertifikat-dan-sk-akreditasi"><%= t('arsip', 'archive') %></a>.</p>
+</div></section>

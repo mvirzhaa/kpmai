@@ -1,0 +1,13 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <form class="filters" method="get">
+    <label class="fld" style="flex:2;min-width:200px"><span><%= t('Cari nama / unit / prodi', 'Search name / unit / programme') %></span><input type="search" name="q" value="<%= flt.q %>" maxlength="60"></label>
+    <label class="fld"><span><%= t('Peran', 'Role') %></span><select name="peran"><option value=""><%= t('Semua', 'All') %></option><% ['GJM','UPM','PIC'].forEach(function (p) { %><option <%= flt.peran === p ? 'selected' : '' %>><%= p %></option><% }) %></select></label>
+    <button class="btn btn-green" type="submit"><%= t('Cari', 'Search') %></button>
+  </form>
+  <div class="table-wrap"><table class="tbl"><thead><tr><th><%= t('Peran', 'Role') %></th><th><%= t('Nama', 'Name') %></th><th><%= t('Unit / prodi', 'Unit / programme') %></th><th><%= t('Kontak', 'Contact') %></th></tr></thead><tbody>
+    <% rows.forEach(function (r) { %><tr><td><span class="badge"><%= r.role %></span></td><td><strong><%= r.name %></strong><% if (r.sk_number) { %><br><span class="small muted">SK <%= r.sk_number %></span><% } %></td>
+      <td><%= r.unit_name || '—' %><%= r.prodi_name ? ' · ' + r.level + ' ' + r.prodi_name : '' %></td><td class="small"><% if (r.email) { %><a href="mailto:<%= r.email %>"><%= r.email %></a><br><% } %><%= r.phone || '' %></td></tr><% }) %>
+    <% if (!rows.length) { %><tr><td colspan="4" class="muted"><%= t('Tidak ada data.', 'No data.') %></td></tr><% } %>
+  </tbody></table></div>
+</div></section>

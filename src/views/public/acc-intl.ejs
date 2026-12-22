@@ -1,0 +1,8 @@
+<section class="section"><div class="container">
+  <div style="max-width:900px"><%- include('../partials/page-body') %></div>
+  <% if (!rows.length) { %><p class="muted"><%= t('Belum ada akreditasi/sertifikasi internasional yang dipublikasikan.', 'No international accreditation/certification published yet.') %></p><% } %>
+  <div class="grid grid-2"><% rows.forEach(function (a) { %><div class="card plain"><h3><%= a.body %> <%- include('../partials/rank', { rank: a.rank }) %></h3>
+    <p class="meta"><%= a.prodi_name ? a.level + ' ' + a.prodi_name : t('Tingkat institusi', 'Institution level') %></p>
+    <p class="small"><%= a.sk_number ? 'No. ' + a.sk_number + ' · ' : '' %><%= a.valid_until ? t('berlaku s.d. ', 'valid until ') + fmtDate(a.valid_until) : '' %></p>
+    <% if (a.notes) { %><p class="small"><%= a.notes %></p><% } %></div><% }) %></div>
+</div></section>
