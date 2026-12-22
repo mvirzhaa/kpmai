@@ -3,7 +3,7 @@
 const S = (path, id, en, did, den) => ({ path, title: [id, en], desc: [did, den] });
 module.exports = [
   {
-    path: '/profil-kpmai', title: ['Profil KPMAI', 'About KPMAI'],
+    path: '/profil-kpmai', title: ['Profil KPMAI', 'About KPMAI'], nav: ['Profil', 'About'],
     desc: ['Sejarah, visi misi, kebijakan mutu, struktur organisasi, program kerja, dan laporan kinerja.', 'History, vision and mission, quality policy, organisation, work programme and performance reports.'],
     children: [
       S('/profil-kpmai/sejarah-dan-dasar-pembentukan', 'Sejarah & Dasar Pembentukan', 'History & Legal Basis', 'Perjalanan dan landasan hukum pembentukan KPMAI.', 'The journey and legal basis of KPMAI.'),
@@ -15,7 +15,7 @@ module.exports = [
     ],
   },
   {
-    path: '/spmi', title: ['SPMI (PPEPP)', 'IQAS (PPEPP)'],
+    path: '/spmi', title: ['SPMI (PPEPP)', 'IQAS (PPEPP)'], nav: ['SPMI', 'IQAS'],
     desc: ['Sistem Penjaminan Mutu Internal: siklus Penetapan, Pelaksanaan, Evaluasi, Pengendalian, Peningkatan.', 'Internal Quality Assurance System: the Establish, Implement, Evaluate, Control, Improve cycle.'],
     children: [
       S('/spmi/gambaran-umum-dan-siklus-ppepp', 'Gambaran Umum SPMI & Siklus PPEPP', 'IQAS Overview & PPEPP Cycle', 'Cara kerja SPMI UIKA dari penetapan hingga peningkatan standar.', 'How UIKA’s IQAS works, from setting to improving standards.'),
@@ -28,7 +28,7 @@ module.exports = [
     ],
   },
   {
-    path: '/audit-mutu-internal', title: ['Audit Mutu Internal (AMI)', 'Internal Quality Audit (AMI)'],
+    path: '/audit-mutu-internal', title: ['Audit Mutu Internal (AMI)', 'Internal Quality Audit (AMI)'], nav: ['Audit (AMI)', 'Audit (AMI)'],
     desc: ['Pedoman, jadwal, instrumen, auditor, temuan, dan panduan portal AMI.', 'Guidelines, schedules, instruments, auditors, findings and AMI portal guide.'],
     children: [
       S('/audit-mutu-internal/pedoman-dan-siklus-ami', 'Pedoman & Siklus AMI', 'AMI Guidelines & Cycle', 'Tahapan AMI dari perencanaan hingga verifikasi tindak lanjut.', 'AMI stages from planning to follow-up verification.'),
@@ -40,7 +40,7 @@ module.exports = [
     ],
   },
   {
-    path: '/akreditasi-dan-prodi-baru', title: ['Akreditasi & Prodi Baru', 'Accreditation & New Programmes'],
+    path: '/akreditasi-dan-prodi-baru', title: ['Akreditasi & Prodi Baru', 'Accreditation & New Programmes'], nav: ['Akreditasi', 'Accreditation'],
     desc: ['Status akreditasi nasional dan internasional, cakupan LAM, prodi baru, dan arsip SK.', 'National and international accreditation status, LAM coverage, new programmes and SK archive.'],
     children: [
       S('/akreditasi-dan-prodi-baru/status-akreditasi-nasional', 'Status Akreditasi Nasional (BAN-PT & LAM)', 'National Accreditation Status (BAN-PT & LAM)', 'Peringkat akreditasi institusi dan program studi.', 'Institutional and programme accreditation ratings.'),
@@ -52,7 +52,7 @@ module.exports = [
     ],
   },
   {
-    path: '/dokumen-peraturan-dan-sop', title: ['Dokumen, Peraturan & SOP', 'Documents, Regulations & SOPs'],
+    path: '/dokumen-peraturan-dan-sop', title: ['Dokumen, Peraturan & SOP', 'Documents, Regulations & SOPs'], nav: ['Dokumen & SOP', 'Docs & SOPs'],
     desc: ['Repositori regulasi internal dan eksternal, SOP per unit, serta template dan panduan teknis.', 'Repository of internal and external regulations, SOPs per unit, templates and technical guides.'],
     children: [
       S('/dokumen-peraturan-dan-sop/regulasi-internal', 'Regulasi Internal', 'Internal Regulations', 'Peraturan, keputusan, dan standar UIKA.', 'UIKA regulations, decrees and standards.'),
@@ -63,7 +63,7 @@ module.exports = [
     ],
   },
   {
-    path: '/area-kerja-dan-unit-mutu', title: ['Area Kerja & Unit Mutu', 'Quality Units & Work Areas'],
+    path: '/area-kerja-dan-unit-mutu', title: ['Area Kerja & Unit Mutu', 'Quality Units & Work Areas'], nav: ['Unit Mutu', 'Quality Units'],
     desc: ['Fakultas, program studi, lembaga, biro, serta direktori GJM/UPM dan PIC.', 'Faculties, study programmes, institutes, bureaus and the GJM/UPM and PIC directory.'],
     children: [
       S('/area-kerja-dan-unit-mutu/fakultas-dan-pascasarjana', 'Fakultas & Sekolah Pascasarjana', 'Faculties & Graduate School', 'Fakultas dan Sekolah Pascasarjana UIKA.', 'UIKA faculties and Graduate School.'),
@@ -73,7 +73,7 @@ module.exports = [
     ],
   },
   {
-    path: '/kegiatan-desiminasi-dan-benchmarking', title: ['Kegiatan, Desiminasi & Benchmarking', 'Activities, Dissemination & Benchmarking'],
+    path: '/kegiatan-desiminasi-dan-benchmarking', title: ['Kegiatan, Desiminasi & Benchmarking', 'Activities, Dissemination & Benchmarking'], nav: ['Kegiatan', 'Activities'],
     desc: ['Kalender kegiatan, berita, workshop, publikasi, benchmarking, dan galeri.', 'Activity calendar, news, workshops, publications, benchmarking and gallery.'],
     children: [
       S('/kegiatan-desiminasi-dan-benchmarking/kalender-kegiatan', 'Kalender Kegiatan', 'Activity Calendar', 'Jadwal kegiatan KPMAI dalam tampilan kalender bulanan dan daftar.', 'KPMAI activity schedule in monthly calendar and list views.'),
@@ -85,7 +85,7 @@ module.exports = [
     ],
   },
   {
-    path: '/layanan-dan-pengaduan', title: ['Layanan & Pengaduan', 'Services & Complaints'],
+    path: '/layanan-dan-pengaduan', title: ['Layanan & Pengaduan', 'Services & Complaints'], nav: ['Layanan', 'Services'],
     desc: ['Layanan mandiri: pendampingan, validasi dokumen, survei kepuasan, dan whistleblowing.', 'Self-service: support requests, document validation, satisfaction survey and whistleblowing.'],
     children: [
       S('/layanan-dan-pengaduan/permohonan-pendampingan', 'Permohonan Pendampingan Akreditasi/Audit', 'Accreditation/Audit Support Request', 'Ajukan pendampingan untuk akreditasi atau audit.', 'Request support for accreditation or audits.'),
@@ -96,7 +96,7 @@ module.exports = [
     ],
   },
   {
-    path: '/kontak-dan-utilitas', title: ['Kontak & Utilitas', 'Contact & Utilities'],
+    path: '/kontak-dan-utilitas', title: ['Kontak & Utilitas', 'Contact & Utilities'], nav: ['Kontak', 'Contact'],
     desc: ['Kontak resmi KPMAI dan peta situs.', 'Official KPMAI contacts and site map.'],
     children: [
       S('/kontak-dan-utilitas/kontak-resmi', 'Kontak Resmi (Email, Telepon/WA, Jam Layanan, Lokasi/Peta)', 'Official Contact (Email, Phone/WhatsApp, Service Hours, Location/Map)', 'Hubungi KPMAI.', 'Get in touch with KPMAI.'),

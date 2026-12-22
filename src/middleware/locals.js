@@ -36,6 +36,7 @@ module.exports = async function locals(req, res, next) {
     res.locals.lbl = (group, key) => labels.lbl(group, key, lang);
     res.locals.sitemap = sitemap;
     res.locals.stitle = (node) => node.title[lang === 'en' ? 1 : 0];
+    res.locals.snav = (node) => (node.nav || node.title)[lang === 'en' ? 1 : 0];
     res.locals.sdesc = (node) => (node.desc || [])[lang === 'en' ? 1 : 0] || '';
     Object.assign(res.locals, {
       fmtDate: (d, o) => util.fmtDate(d, lang, o),
