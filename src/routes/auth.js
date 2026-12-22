@@ -19,7 +19,7 @@ function startSession(req, user, next, done) {
 }
 
 router.get('/masuk', (req, res) => {
-  if (req.user) return res.redirect(HOME[req.user.role] || '/');
+  if (req.user) return res.redirect(util.u(HOME[req.user.role] || '/'));
   res.render('auth/login', { title: res.locals.t('Masuk', 'Sign in'), lead: '', crumbs: [], next: util.safeNext(req.query.next, ''), email: '' });
 });
 
@@ -32,12 +32,12 @@ router.post('/masuk', loginLimiter, h(async (req, res, next) => {
     return res.status(401).render('auth/login', { title: res.locals.t('Masuk', 'Sign in'), lead: '', crumbs: [], next: util.safeNext(req.body.next, ''), email, error: res.locals.t('Email atau kata sandi salah.', 'Incorrect email or password.') });
   }
   await query('UPDATE users SET last_login = now() WHERE id = $1', [u.id]);
-  const target = util.safeNext(req.body.next, '') || util.safeNext(req.session.returnTo, '') || HOME[u.role] || '/';
+  const target = util.safeNext(req.body.next, '') || util.safeNext(req.session.returnTo, '') || util.u(HOME[u.role] || '/');
   startSession(req, u, next, () => { delete req.session.returnTo; res.redirect(target); });
 }));
 
 router.post('/keluar', (req, res) => {
-  req.session.destroy(() => { res.clearCookie('kpmai.sid'); res.redirect('/'); });
+  req.session.destroy(() => { res.clearCookie('kpmai.sid', { path: util.getBasePath() || '/' }); res.redirect(util.u('/')); });
 });
 
 // ---- akun (semua peran): ubah nama, telepon, kata sandi
@@ -61,7 +61,7 @@ router.post('/akun', requireLogin, formLimiter, h(async (req, res) => {
   if (errors.length) return res.status(422).render('auth/account', { layout: 'layouts/dashboard', title: 'Akun Saya', errors, nav: 'admin' });
   await query('UPDATE users SET name = $1, phone = $2' + (hash ? ', password_hash = $4' : '') + ' WHERE id = $3', hash ? [name, phone || null, req.user.id, hash] : [name, phone || null, req.user.id]);
   req.flash('success', 'Akun diperbarui.');
-  res.redirect('/akun');
+  res.redirect(util.u('/akun'));
 }));
 
 module.exports = router;

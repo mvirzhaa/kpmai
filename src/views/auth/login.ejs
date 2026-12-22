@@ -1,7 +1,7 @@
 <section class="section"><div class="container" style="max-width:460px">
   <div class="panel">
     <% if (typeof error !== 'undefined' && error) { %><div class="alert error" role="alert"><%= error %></div><% } %>
-    <form class="form" method="post" action="/masuk" data-once>
+    <form class="form" method="post" action="<%= u('/masuk') %>" data-once>
       <%- include('../partials/csrf') %>
       <input type="hidden" name="next" value="<%= next %>">
       <label class="fld"><span class="req">Email</span><input type="email" name="email" required autofocus autocomplete="username" value="<%= email %>"></label>

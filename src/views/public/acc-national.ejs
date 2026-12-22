@@ -11,5 +11,5 @@
     <% rows.forEach(function (r) { %><tr><td><strong><%= r.level %> <%= r.name %></strong></td><td><%= r.unit_code %></td><td><%= r.body || r.accreditor || 'BAN-PT' %></td><td><%- include('../partials/rank', { rank: r.rank }) %></td><td class="nowrap"><%= r.valid_until ? fmtDate(r.valid_until) : '—' %></td></tr><% }) %>
     <% if (!rows.length) { %><tr><td colspan="5" class="muted"><%= t('Tidak ada data.', 'No data.') %></td></tr><% } %>
   </tbody></table></div>
-  <p class="small muted mt-1"><%= t('Ditampilkan peringkat terbaik yang masih berlaku untuk tiap prodi. Sertifikat dan SK terverifikasi ada di', 'The best currently valid rating per programme is shown. Verified certificates and SKs are in the') %> <a href="/akreditasi-dan-prodi-baru/arsip-sertifikat-dan-sk-akreditasi"><%= t('arsip', 'archive') %></a>.</p>
+  <p class="small muted mt-1"><%= t('Ditampilkan peringkat terbaik yang masih berlaku untuk tiap prodi. Sertifikat dan SK terverifikasi ada di', 'The best currently valid rating per programme is shown. Verified certificates and SKs are in the') %> <a href="<%= u('/akreditasi-dan-prodi-baru/arsip-sertifikat-dan-sk-akreditasi') %>"><%= t('arsip', 'archive') %></a>.</p>
 </div></section>

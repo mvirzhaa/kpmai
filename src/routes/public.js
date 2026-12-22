@@ -14,7 +14,7 @@ const P = (si, ci) => sitemap[si].children[ci].path;
 const secOf = (path) => sitemap.find((s) => path.indexOf(s.path) === 0);
 const crumbsTo = (L, path, last) => {
   const s = secOf(path); const i = L ? 1 : 0; const out = [crumbHome(L)];
-  if (s) { out.push({ label: s.title[i], href: s.path }); const c = s.children.find((x) => x.path === path); if (c && last) out.push({ label: c.title[i], href: c.path }); else if (c) out.push({ label: c.title[i] }); }
+  if (s) { out.push({ label: s.title[i], href: util.u(s.path) }); const c = s.children.find((x) => x.path === path); if (c && last) out.push({ label: c.title[i], href: util.u(c.path) }); else if (c) out.push({ label: c.title[i] }); }
   if (last) out.push({ label: last });
   return out;
 };
@@ -24,11 +24,11 @@ const dayKey = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: util.T
 // ------------------------------------------------------------------ bahasa, robots, sitemap.xml
 router.get('/bahasa/:code', (req, res) => {
   const code = req.params.code === 'en' ? 'en' : 'id';
-  res.setHeader('Set-Cookie', `kpmai_lang=${code}; Path=/; Max-Age=31536000; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
-  res.redirect(util.safeNext(req.query.next, '/'));
+  res.setHeader('Set-Cookie', `kpmai_lang=${code}; Path=${util.getBasePath() || '/'}; Max-Age=31536000; SameSite=Lax${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`);
+  res.redirect(util.safeNext(req.query.next, util.u('/')));
 });
 router.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /masuk\nDisallow: /akun\nDisallow: /cari\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`);
+  res.type('text/plain').send(`User-agent: *\nDisallow: ${util.u('/admin')}\nDisallow: ${util.u('/masuk')}\nDisallow: ${util.u('/akun')}\nDisallow: ${util.u('/cari')}\nSitemap: ${res.locals.baseUrl}/sitemap.xml\n`);
 });
 router.get('/sitemap.xml', h(async (req, res) => {
   const base = res.locals.baseUrl;
@@ -40,8 +40,8 @@ router.get('/sitemap.xml', h(async (req, res) => {
   const esc = (s) => s.replace(/&/g, '&amp;');
   res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${esc(base + u)}</loc></url>`).join('\n')}\n</urlset>`);
 }));
-router.get('/cari', (req, res) => res.redirect('/dokumen-peraturan-dan-sop/pencarian-dokumen' + (str(req.query.q, 80) ? '?q=' + encodeURIComponent(str(req.query.q, 80)) : '')));
-router.get('/kalender', (req, res) => res.redirect(301, '/kegiatan-desiminasi-dan-benchmarking/kalender-kegiatan'));
+router.get('/cari', (req, res) => res.redirect(util.u('/dokumen-peraturan-dan-sop/pencarian-dokumen' + (str(req.query.q, 80) ? '?q=' + encodeURIComponent(str(req.query.q, 80)) : ''))));
+router.get('/kalender', (req, res) => res.redirect(301, util.u('/kegiatan-desiminasi-dan-benchmarking/kalender-kegiatan')));
 
 // ------------------------------------------------------------------ unduhan dokumen (hitung unduhan, lalu arahkan)
 router.get('/dokumen/:id/unduh', h(async (req, res, next) => {
@@ -50,7 +50,7 @@ router.get('/dokumen/:id/unduh', h(async (req, res, next) => {
   const target = d && (d.file || d.url);
   if (!target || !(/^https?:\/\//i.test(target) || /^\/uploads\//.test(target))) return next();
   await query('UPDATE documents SET downloads = downloads + 1 WHERE id = $1', [d.id]);
-  res.redirect(target);
+  res.redirect(target.startsWith('/') ? util.u(target) : target);
 }));
 
 // ------------------------------------------------------------------ beranda
@@ -339,7 +339,7 @@ router.post(`${K}/kegiatan/:slug/daftar`, formLimiter, h(async (req, res, next) 
   const e = await loadEvent(req.params.slug);
   if (!e) return next();
   const L = isEn(req); const t = (a, b) => (L ? b : a);
-  const back = `${K}/kegiatan/${e.slug}`;
+  const back = util.u(`${K}/kegiatan/${e.slug}`);
   if (str(req.body.website)) { req.flash('success', t('Pendaftaran diterima.', 'Registration received.')); return res.redirect(back); } // honeypot
   const form = { name: str(req.body.name, 120), email: str(req.body.email, 160).toLowerCase(), phone: str(req.body.phone, 30), affiliation: str(req.body.affiliation, 160) };
   const errors = [];
@@ -406,7 +406,7 @@ function serviceLeaf(path, kinds) {
   router.get(path, lookupLimiter); // pembatas untuk pelacakan (dipasang sebelum handler lewat urutan router di bawah)
   router.post(path, formLimiter, h(async (req, res) => {
     const L = isEn(req); const t = (a, b) => (L ? b : a);
-    if (str(req.body.website)) { req.flash('success', t('Permohonan diterima.', 'Request received.')); return res.redirect(path); }
+    if (str(req.body.website)) { req.flash('success', t('Permohonan diterima.', 'Request received.')); return res.redirect(util.u(path)); }
     const form = { kind: str(req.body.kind, 30), name: str(req.body.name, 120), email: str(req.body.email, 160).toLowerCase(), phone: str(req.body.phone, 30), unit_id: intOr(req.body.unit_id), prodi_id: intOr(req.body.prodi_id),
       subject: str(req.body.subject, 160), details: str(req.body.details, 3000), preferred_date: str(req.body.preferred_date, 10) };
     const errors = [];
@@ -428,7 +428,7 @@ function serviceLeaf(path, kinds) {
       } catch (err) { if (err.code !== '23505') throw err; }
     }
     req.flash('success', t(`Permohonan terkirim. Kode pelacakan Anda: ${code}. Simpan kode ini bersama email Anda untuk melihat status.`, `Request sent. Your tracking code: ${code}. Keep it together with your email to check the status.`));
-    res.redirect(path);
+    res.redirect(util.u(path));
   }));
 }
 // bantuan: data judul/crumb saat render ulang dari POST
@@ -448,7 +448,7 @@ leaf(P(7, 2), async (req, res) => {
 });
 router.post(P(7, 2), formLimiter, h(async (req, res) => {
   const L = isEn(req); const t = (a, b) => (L ? b : a);
-  if (str(req.body.website)) { req.flash('success', t('Terima kasih atas penilaian Anda.', 'Thank you for your feedback.')); return res.redirect(P(7, 2)); }
+  if (str(req.body.website)) { req.flash('success', t('Terima kasih atas penilaian Anda.', 'Thank you for your feedback.')); return res.redirect(util.u(P(7, 2))); }
   const rate = (v) => { const n = intOr(v); return n >= 1 && n <= 5 ? n : null; };
   const form = { respondent: str(req.body.respondent, 12), service: str(req.body.service, 12), speed: rate(req.body.speed), clarity: rate(req.body.clarity), friendliness: rate(req.body.friendliness), usefulness: rate(req.body.usefulness), comment: str(req.body.comment, 500) };
   const errors = [];
@@ -461,7 +461,7 @@ router.post(P(7, 2), formLimiter, h(async (req, res) => {
   }
   await query('INSERT INTO satisfaction_responses (respondent, service, speed, clarity, friendliness, usefulness, comment) VALUES ($1,$2,$3,$4,$5,$6,$7)', [form.respondent, form.service, form.speed, form.clarity, form.friendliness, form.usefulness, form.comment || null]);
   req.flash('success', t('Terima kasih. Penilaian Anda telah tersimpan.', 'Thank you. Your feedback has been saved.'));
-  res.redirect(P(7, 2));
+  res.redirect(util.u(P(7, 2)));
 }));
 
 leaf(P(7, 3), async (req, res) => {
@@ -473,7 +473,7 @@ leaf(P(7, 3), async (req, res) => {
 router.get(P(7, 3), lookupLimiter);
 router.post(P(7, 3), formLimiter, h(async (req, res) => {
   const L = isEn(req); const t = (a, b) => (L ? b : a);
-  if (str(req.body.website)) { req.flash('success', t('Laporan diterima.', 'Report received.')); return res.redirect(P(7, 3)); }
+  if (str(req.body.website)) { req.flash('success', t('Laporan diterima.', 'Report received.')); return res.redirect(util.u(P(7, 3))); }
   const anon = !!req.body.anonim;
   const form = { category: str(req.body.category, 24), unit_id: intOr(req.body.unit_id), occurred_on: str(req.body.occurred_on, 10), description: str(req.body.description, 4000), evidence_url: str(req.body.evidence_url, 300),
     reporter_name: anon ? '' : str(req.body.reporter_name, 120), reporter_contact: anon ? '' : str(req.body.reporter_contact, 160), anonim: anon };
@@ -493,7 +493,7 @@ router.post(P(7, 3), formLimiter, h(async (req, res) => {
     } catch (err) { if (err.code !== '23505') throw err; }
   }
   req.flash('success', t(`Laporan diterima. SIMPAN kode ini untuk memantau tindak lanjut: ${code}. Kami tidak dapat menampilkannya lagi.`, `Report received. KEEP this code to follow up: ${code}. It cannot be shown again.`));
-  res.redirect(`${P(7, 3)}`);
+  res.redirect(util.u(P(7, 3)));
 }));
 
 leaf(P(7, 4), async (req, res) => {

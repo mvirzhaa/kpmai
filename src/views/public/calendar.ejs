@@ -11,14 +11,14 @@
       <form method="get" class="inline-form"><input type="hidden" name="bulan" value="<%= ym %>"><input type="hidden" name="tampil" value="<%= flt.tampil %>">
         <label class="visually-hidden" for="cal-jenis"><%= t('Jenis kegiatan', 'Activity type') %></label>
         <select id="cal-jenis" name="jenis" data-autosubmit><option value=""><%= t('Semua jenis', 'All types') %></option><% types.forEach(function (k) { %><option value="<%= k %>" <%= flt.tipe === k ? 'selected' : '' %>><%= lbl('evt', k) %></option><% }) %></select><noscript><button class="btn btn-line btn-sm" type="submit">OK</button></noscript></form>
-      <a class="btn btn-line btn-sm" href="/kegiatan-desiminasi-dan-benchmarking/kalender.ics">⬇ .ics</a>
+      <a class="btn btn-line btn-sm" href="<%= u('/kegiatan-desiminasi-dan-benchmarking/kalender.ics') %>">⬇ .ics</a>
     </div>
   </div>
   <% if (flt.tampil === 'bulan') { var dn = lang === 'en' ? ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] : ['Sen','Sel','Rab','Kam','Jum','Sab','Min']; %>
   <div class="table-wrap"><table class="cal" aria-label="<%= monthName %>"><thead><tr><% dn.forEach(function (d) { %><th scope="col"><%= d %></th><% }) %></tr></thead><tbody>
     <% weeks.forEach(function (w) { %><tr><% w.forEach(function (c) { %>
       <td class="<%= c.out ? 'off' : '' %> <%= c.today ? 'today' : '' %>"><span class="d"><%= c.day %></span>
-        <% c.items.slice(0, 3).forEach(function (it) { %><a class="ev t-<%= typeBadge[it.type] || 'ot' %>" href="<%= it.href %>" title="<%= f(it, 'title') %>"><%= f(it, 'title') %></a><% }) %>
+        <% c.items.slice(0, 3).forEach(function (it) { %><a class="ev t-<%= typeBadge[it.type] || 'ot' %>" href="<%= u(it.href) %>" title="<%= f(it, 'title') %>"><%= f(it, 'title') %></a><% }) %>
         <% if (c.items.length > 3) { %><span class="more">+<%= c.items.length - 3 %></span><% } %></td>
     <% }) %></tr><% }) %>
   </tbody></table></div>
@@ -29,7 +29,7 @@
   <% if (!list.length) { %><p class="muted"><%= t('Tidak ada kegiatan pada bulan ini.', 'No activities this month.') %></p><% } %>
   <% list.forEach(function (e) { %>
     <div class="event"><div class="date"><b><%= fmtDate(e.start_at, { day: 'numeric', timeZone: 'Asia/Jakarta' }) %></b><span><%= fmtDate(e.start_at, { month: 'short', timeZone: 'Asia/Jakarta' }) %></span></div>
-      <div><h3><a href="<%= e.href %>"><%= f(e, 'title') %></a></h3><div class="meta"><span class="badge"><%= lbl('evt', e.type) %></span> <%= e.all_day ? t('Sepanjang hari', 'All day') : fmtDateTime(e.start_at) + (e.end_at ? ' – ' + fmtTime(e.end_at) : '') %> <%= e.location ? '· ' + e.location : '' %> <%= e.status === 'ditunda' ? '· ' + lbl('audit', 'ditunda') : '' %></div></div></div>
+      <div><h3><a href="<%= u(e.href) %>"><%= f(e, 'title') %></a></h3><div class="meta"><span class="badge"><%= lbl('evt', e.type) %></span> <%= e.all_day ? t('Sepanjang hari', 'All day') : fmtDateTime(e.start_at) + (e.end_at ? ' – ' + fmtTime(e.end_at) : '') %> <%= e.location ? '· ' + e.location : '' %> <%= e.status === 'ditunda' ? '· ' + lbl('audit', 'ditunda') : '' %></div></div></div>
   <% }) %>
   <% } %>
 </div></section>

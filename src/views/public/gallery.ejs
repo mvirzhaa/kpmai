@@ -7,7 +7,7 @@
       <% albums[a].forEach(function (g) { var yt = g.video_url ? youtubeId(g.video_url) : null; %>
         <figure class="gitem">
           <% if (yt) { %><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/<%= yt %>" title="<%= f(g, 'title') %>" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-          <% } else if (g.image) { %><a href="<%= g.image %>" target="_blank" rel="noopener"><img src="<%= g.image %>" alt="<%= f(g, 'title') %>" loading="lazy"></a>
+          <% } else if (g.image) { %><a href="<%= u(g.image) %>" target="_blank" rel="noopener"><img src="<%= u(g.image) %>" alt="<%= f(g, 'title') %>" loading="lazy"></a>
           <% } else if (g.video_url) { %><a class="btn btn-line" href="<%= g.video_url %>" target="_blank" rel="noopener">▶ <%= t('Tonton video', 'Watch video') %></a><% } %>
           <figcaption><%= f(g, 'title') %><%= g.taken_on ? ' · ' + fmtDate(g.taken_on) : '' %></figcaption>
         </figure>

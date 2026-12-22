@@ -2,9 +2,9 @@
   <div style="max-width:900px"><%- include('../partials/page-body') %></div>
   <div class="chips"><a class="chip <%= !flt.lingkup ? 'on' : '' %>" href="?"><%= t('Semua', 'All') %></a><a class="chip <%= flt.lingkup === 'nasional' ? 'on' : '' %>" href="?lingkup=nasional"><%= t('Nasional', 'National') %></a><a class="chip <%= flt.lingkup === 'internasional' ? 'on' : '' %>" href="?lingkup=internasional"><%= t('Internasional', 'International') %></a></div>
   <% if (!rows.length) { %><p class="muted"><%= t('Belum ada data benchmarking.', 'No benchmarking data yet.') %></p><% } %>
-  <div class="grid grid-2"><% rows.forEach(function (b) { %><div class="card plain"><% if (b.image) { %><img class="thumb" src="<%= b.image %>" alt="" loading="lazy"><% } %>
+  <div class="grid grid-2"><% rows.forEach(function (b) { %><div class="card plain"><% if (b.image) { %><img class="thumb" src="<%= u(b.image) %>" alt="" loading="lazy"><% } %>
     <h3><%= b.partner %> <span class="badge"><%= b.scope === 'nasional' ? t('Nasional', 'National') : t('Internasional', 'International') %></span></h3>
     <p class="meta"><%= b.held_on ? fmtDate(b.held_on) : '' %><%= b.country ? ' · ' + b.country : '' %></p>
     <p><strong><%= f(b, 'topic') %></strong></p><% if (f(b, 'outcome')) { %><p class="small"><%= f(b, 'outcome') %></p><% } %>
-    <% if (b.doc_url) { %><p class="foot"><a href="<%= b.doc_url %>" target="_blank" rel="noopener"><%= t('Laporan / dokumen', 'Report / document') %> ↗</a></p><% } %></div><% }) %></div>
+    <% if (b.doc_url) { %><p class="foot"><a href="<%= u(b.doc_url) %>" target="_blank" rel="noopener"><%= t('Laporan / dokumen', 'Report / document') %> ↗</a></p><% } %></div><% }) %></div>
 </div></section>

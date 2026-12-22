@@ -16,6 +16,6 @@
       <td><span class="badge <%= a.status === 'selesai' ? '' : (a.status === 'ditunda' ? 'orange' : 'blue') %>"><%= lbl('audit', a.status) %></span></td></tr><% }) %>
     <% if (!audits.length) { %><tr><td colspan="5" class="muted"><%= t('Belum ada audit terjadwal pada periode ini.', 'No audits scheduled in this period yet.') %></td></tr><% } %>
   </tbody></table></div>
-  <p class="small mt-1"><a href="/kegiatan-desiminasi-dan-benchmarking/kalender-kegiatan"><%= t('Lihat pada kalender kegiatan →', 'See on the activity calendar →') %></a></p>
+  <p class="small mt-1"><a href="<%= u('/kegiatan-desiminasi-dan-benchmarking/kalender-kegiatan') %>"><%= t('Lihat pada kalender kegiatan →', 'See on the activity calendar →') %></a></p>
   <% } %><% } %>
 </div></section>

@@ -7,6 +7,7 @@ const bcrypt = require('bcryptjs');
 const sitemap = require('../src/sitemap');
 const { resources } = require('../src/admin/resources');
 const { many, one, query, pool } = require('../src/db');
+const util = require('../src/util');
 const app = require('../src/server');
 
 const PW = 'Demo#2026kpmai';
@@ -19,7 +20,7 @@ function client() {
     const headers = { cookie: cookie() };
     let body;
     if (form) { body = new URLSearchParams(form).toString(); headers['content-type'] = 'application/x-www-form-urlencoded'; }
-    const r = await fetch(base + path, { method, headers, body, redirect: 'manual' });
+    const r = await fetch(base + util.u(path), { method, headers, body, redirect: 'manual' });
     (r.headers.getSetCookie ? r.headers.getSetCookie() : []).forEach((c) => { const [kv] = c.split(';'); const i = kv.indexOf('='); jar[kv.slice(0, i)] = kv.slice(i + 1); });
     const text = r.status >= 300 && r.status < 400 ? '' : await r.text();
     return { status: r.status, text, loc: r.headers.get('location'), type: r.headers.get('content-type') || '' };
@@ -100,7 +101,7 @@ async function cleanup() {
   await get(anon, '/admin/konten/documents', 302);
   await get(anon, '/admin/laporan-mutu', 302);
   const redir = await anon.req('GET', '/kalender'); check('/kalender → 301 ke kalender kegiatan', redir.status === 301 && /kalender-kegiatan/.test(redir.loc || ''));
-  const open = await anon.req('GET', '/bahasa/en?next=//evil.example'); check('open redirect pada ganti bahasa ditolak', open.loc === '/', open.loc);
+  const open = await anon.req('GET', '/bahasa/en?next=//evil.example'); check('open redirect pada ganti bahasa ditolak', open.loc === util.u('/'), open.loc);
   await anon.req('GET', '/bahasa/id');
   const xml = await anon.req('GET', '/sitemap.xml'); check('sitemap.xml memuat 35+ URL', (xml.text.match(/<loc>/g) || []).length >= 35, String((xml.text.match(/<loc>/g) || []).length));
 
@@ -250,7 +251,7 @@ async function cleanup() {
   check('pimpinan tidak dapat menghapus (403)', pimPost.status === 403, 'status ' + pimPost.status);
 
   console.log('· CMS: sapuan seluruh resource');
-  const B = '/admin/konten';
+  const B = util.u('/admin/konten');
   for (const [key, r] of Object.entries(resources)) {
     const u = `${B}/${key}`;
     const l = await get(admin, u);

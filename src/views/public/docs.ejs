@@ -18,5 +18,5 @@
        }); %>
     <% order.forEach(function (k) { %><h3 class="grp mt-2"><%= k %></h3><%- include('../partials/doc-table', { docs: map[k], showKind: group === 'stage', showUnit: group !== 'unit' }) %><% }) %>
   <% } else { %><%- include('../partials/doc-table', { docs: docs }) %><% } %>
-  <p class="mt-2 small"><a href="/dokumen-peraturan-dan-sop/pencarian-dokumen"><%= t('Cari di seluruh repositori dokumen →', 'Search the whole document repository →') %></a></p>
+  <p class="mt-2 small"><a href="<%= u('/dokumen-peraturan-dan-sop/pencarian-dokumen') %>"><%= t('Cari di seluruh repositori dokumen →', 'Search the whole document repository →') %></a></p>
 </div></section>

@@ -4,7 +4,7 @@
   <form class="filters mt-1" method="get"><label class="fld"><span><%= t('Cari lembaga / nomor SK / prodi', 'Search body / SK number / programme') %></span><input type="search" name="q" value="<%= flt.q %>" maxlength="60"></label><button class="btn btn-green" type="submit"><%= t('Cari', 'Search') %></button></form>
   <div class="table-wrap"><table class="tbl"><thead><tr><th><%= t('Objek', 'Subject') %></th><th><%= t('Lembaga', 'Body') %></th><th><%= t('Peringkat', 'Rating') %></th><th><%= t('Nomor SK', 'SK Number') %></th><th><%= t('Berlaku s.d.', 'Valid until') %></th><th></th></tr></thead><tbody>
     <% rows.forEach(function (a) { %><tr><td><%= a.prodi_name ? a.level + ' ' + a.prodi_name : lbl('scope', a.scope) %></td><td><%= a.body %></td><td><%- include('../partials/rank', { rank: a.rank }) %></td><td class="small"><%= a.sk_number || '—' %></td><td class="nowrap"><%= a.valid_until ? fmtDate(a.valid_until) : '—' %></td>
-      <td class="actions"><a class="btn btn-line btn-xs" href="<%= a.file %>" target="_blank" rel="noopener"><%= t('Buka berkas', 'Open file') %></a></td></tr><% }) %>
+      <td class="actions"><a class="btn btn-line btn-xs" href="<%= u(a.file) %>" target="_blank" rel="noopener"><%= t('Buka berkas', 'Open file') %></a></td></tr><% }) %>
     <% if (!rows.length) { %><tr><td colspan="6" class="muted"><%= t('Belum ada berkas terverifikasi.', 'No verified files yet.') %></td></tr><% } %>
   </tbody></table></div>
 </div></section>

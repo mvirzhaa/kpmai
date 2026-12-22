@@ -14,8 +14,8 @@
 <div class="two">
   <div class="panel"><h2>Kegiatan Terdekat</h2>
     <% if (!upcoming.length) { %><p class="muted">Belum ada kegiatan terjadwal.</p><% } %>
-    <% upcoming.forEach(function (e) { %><p class="small"><strong><a href="/kegiatan-desiminasi-dan-benchmarking/kegiatan/<%= e.slug %>"><%= e.title %></a></strong> · <%= fmtDateTime(e.start_at) %></p><% }) %>
-    <% if (user.role !== 'pimpinan') { %><a class="btn btn-orange btn-sm" href="/admin/konten/events/baru">+ Tambah kegiatan</a><% } %>
+    <% upcoming.forEach(function (e) { %><p class="small"><strong><a href="<%= u('/kegiatan-desiminasi-dan-benchmarking/kegiatan/' + e.slug) %>"><%= e.title %></a></strong> · <%= fmtDateTime(e.start_at) %></p><% }) %>
+    <% if (user.role !== 'pimpinan') { %><a class="btn btn-orange btn-sm" href="<%= u('/admin/konten/events/baru') %>">+ Tambah kegiatan</a><% } %>
   </div>
   <div class="panel"><h2>Akreditasi Berakhir ≤ 12 Bulan</h2>
     <% if (!expiring.length) { %><p class="muted">Tidak ada yang mendekati masa berakhir.</p><% } %>
@@ -30,6 +30,6 @@
 <div class="panel"><h2>Aktivitas Terakhir</h2>
   <% if (!recentAudit.length) { %><p class="muted">—</p><% } %>
   <% recentAudit.forEach(function (l) { %><p class="small"><span class="muted"><%= fmtDateTime(l.created_at) %></span> · <%= l.user_name || '—' %> · <strong><%= l.action %></strong> <%= l.entity || '' %> <%= l.entity_id || '' %></p><% }) %>
-  <a class="btn btn-line btn-sm" href="/admin/audit">Jejak audit lengkap</a>
+  <a class="btn btn-line btn-sm" href="<%= u('/admin/audit') %>">Jejak audit lengkap</a>
 </div>
 <% } %>

@@ -4,9 +4,9 @@
   <% if (!upcoming.length) { %><p class="muted"><%= t('Belum ada kegiatan terjadwal.', 'Nothing scheduled yet.') %></p><% } %>
   <% upcoming.forEach(function (e) { var full = e.quota !== null && e.registered >= e.quota; %>
     <div class="event"><div class="date"><b><%= fmtDate(e.start_at, { day: 'numeric', timeZone: 'Asia/Jakarta' }) %></b><span><%= fmtDate(e.start_at, { month: 'short', timeZone: 'Asia/Jakarta' }) %></span></div>
-      <div><h3><a href="/kegiatan-desiminasi-dan-benchmarking/kegiatan/<%= e.slug %>"><%= f(e, 'title') %></a></h3><div class="meta"><span class="badge"><%= lbl('evt', e.type) %></span> <%= fmtDateTime(e.start_at) %> · <%= lbl('mode', e.mode) %> <%= e.location ? '· ' + e.location : '' %><% if (e.quota !== null) { %> · <%= full ? t('Kuota penuh', 'Fully booked') : t('Sisa ', '') + (e.quota - e.registered) + t(' kursi', ' seats left') %><% } %></div></div>
-      <div class="cta-col"><a class="btn <%= e.registration_open && !full ? 'btn-orange' : 'btn-line' %> btn-sm" href="/kegiatan-desiminasi-dan-benchmarking/kegiatan/<%= e.slug %>"><%= e.registration_open && !full ? t('Daftar', 'Register') : t('Detail', 'Details') %></a></div></div>
+      <div><h3><a href="<%= u('/kegiatan-desiminasi-dan-benchmarking/kegiatan/' + e.slug) %>"><%= f(e, 'title') %></a></h3><div class="meta"><span class="badge"><%= lbl('evt', e.type) %></span> <%= fmtDateTime(e.start_at) %> · <%= lbl('mode', e.mode) %> <%= e.location ? '· ' + e.location : '' %><% if (e.quota !== null) { %> · <%= full ? t('Kuota penuh', 'Fully booked') : t('Sisa ', '') + (e.quota - e.registered) + t(' kursi', ' seats left') %><% } %></div></div>
+      <div class="cta-col"><a class="btn <%= e.registration_open && !full ? 'btn-orange' : 'btn-line' %> btn-sm" href="<%= u('/kegiatan-desiminasi-dan-benchmarking/kegiatan/' + e.slug) %>"><%= e.registration_open && !full ? t('Daftar', 'Register') : t('Detail', 'Details') %></a></div></div>
   <% }) %>
   <% if (past.length) { %><h2 class="sec-title mt-3 mb-1"><%= t('Telah Berlangsung', 'Past') %></h2>
-  <ul class="plainlist"><% past.forEach(function (e) { %><li><a href="/kegiatan-desiminasi-dan-benchmarking/kegiatan/<%= e.slug %>"><%= f(e, 'title') %></a> <span class="small muted">· <%= fmtDate(e.start_at) %></span></li><% }) %></ul><% } %>
+  <ul class="plainlist"><% past.forEach(function (e) { %><li><a href="<%= u('/kegiatan-desiminasi-dan-benchmarking/kegiatan/' + e.slug) %>"><%= f(e, 'title') %></a> <span class="small muted">· <%= fmtDate(e.start_at) %></span></li><% }) %></ul><% } %>
 </div></section>

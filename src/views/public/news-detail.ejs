@@ -1,6 +1,6 @@
 <section class="section"><div class="container" style="max-width:820px">
   <p class="meta"><span class="badge"><%= lbl('news', n.kind) %></span> <%= fmtDate(n.published_at) %></p>
-  <% if (n.image) { %><img class="thumb" style="width:100%;max-height:380px;object-fit:cover" src="<%= n.image %>" alt=""><% } %>
+  <% if (n.image) { %><img class="thumb" style="width:100%;max-height:380px;object-fit:cover" src="<%= u(n.image) %>" alt=""><% } %>
   <div class="prose"><%- f(n, 'body') || ('<p>' + (f(n, 'summary') || '').replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>') %></div>
-  <p class="mt-2"><a class="btn btn-line" href="/kegiatan-desiminasi-dan-benchmarking/berita-dan-agenda-kegiatan">← <%= t('Kembali', 'Back') %></a></p>
+  <p class="mt-2"><a class="btn btn-line" href="<%= u('/kegiatan-desiminasi-dan-benchmarking/berita-dan-agenda-kegiatan') %>">← <%= t('Kembali', 'Back') %></a></p>
 </div></section>

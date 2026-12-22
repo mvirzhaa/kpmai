@@ -9,7 +9,7 @@
       <td class="nowrap small"><%= d.doc_number || '—' %></td>
       <td class="nowrap"><%= d.doc_year || '—' %></td>
       <td><span class="badge <%= d.status === 'berlaku' ? '' : 'gray' %>"><%= lbl('docstatus', d.status) %></span></td>
-      <td class="actions"><% if (d.has_link) { %><a class="btn btn-line btn-xs" href="/dokumen/<%= d.id %>/unduh" rel="nofollow"><%= t('Unduh', 'Download') %></a><% } else { %><span class="muted small">—</span><% } %></td>
+      <td class="actions"><% if (d.has_link) { %><a class="btn btn-line btn-xs" href="<%= u('/dokumen/' + d.id + '/unduh') %>" rel="nofollow"><%= t('Unduh', 'Download') %></a><% } else { %><span class="muted small">—</span><% } %></td>
     </tr>
   <% }) %>
   </tbody></table></div>
